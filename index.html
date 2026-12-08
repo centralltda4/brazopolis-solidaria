@@ -9,6 +9,7 @@
 <title>Brazópolis Solidária</title>
 <link rel="stylesheet" href="./estilo.css">
 <script src="./mercado-pago-config.js" defer></script>
+<script src="./pix-config.js" defer></script>
 <script src="./site.js" defer></script>
 </head>
 <body>
@@ -90,12 +91,10 @@
   <section class="section support" id="doar">
     <div class="wrap support-grid">
       <div>
-        <p class="kicker">Como ajudar</p><h2>Doações pelo Mercado Pago</h2>
-        <p>As doações online são feitas no checkout do Mercado Pago. Confira o nome do recebedor e o valor antes de confirmar.</p>
+        <p class="kicker">Como ajudar</p><h2>Doações via Pix</h2>
+        <p><strong>Com R$ 1 ou R$ 2, você já pode ajudar.</strong> Sua doação se soma à de outras pessoas para apoiar as famílias de Brazópolis atingidas pela enchente. Se puder, doe agora pelo Pix com o valor que cabe no seu bolso.</p>
         <p>Para confirmar as necessidades atuais das famílias, consulte quem está em Brazópolis.</p>
-        <div class="contact">
-          <a href="tel:+553536411110">Paróquia São Caetano · (35) 3641-1110</a>
-        </div>
+        <p class="contact">Paróquia São Caetano</p>
       </div>
       <div class="checkout">
         <h3>Fazer uma doação</h3>
@@ -108,8 +107,28 @@
             <label><input type="radio" name="valor-doacao" value="livre" checked><span>Outro valor</span></label>
           </div>
         </fieldset>
-        <p id="orientacao-valor" role="status">Digite o valor que deseja doar no checkout do Mercado Pago.</p>
-        <p id="checkout-indisponivel">O link de doação ainda está em configuração.</p>
+        <div id="campo-valor-livre" class="pix-campo">
+          <label for="valor-livre">Outro valor em reais</label>
+          <input id="valor-livre" type="text" inputmode="decimal" placeholder="Ex.: 25,00" autocomplete="off" maxlength="16">
+        </div>
+        <p id="orientacao-valor" role="status">Escolha um valor sugerido ou informe outro valor a partir de R$ 1,00.</p>
+        <div id="pix-disponivel" hidden>
+          <div class="pix-qr">
+            <img src="./qr-pix.png" alt="QR Code Pix do Brazópolis Solidária" width="508" height="508" loading="lazy">
+          </div>
+          <div class="pix-copia">
+            <label for="codigo-pix">Pix Copia e Cola</label>
+            <div class="pix-copia-linha">
+              <input id="codigo-pix" type="text" readonly spellcheck="false" autocomplete="off">
+              <button type="button" id="copiar-pix" aria-label="Copiar código Pix" title="Copiar código Pix" disabled>
+                <span class="pix-icone-copia" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <p id="pix-instrucao">Ao escanear o QR Code, informe o valor no app do banco.</p>
+          <p id="status-pix" role="status"></p>
+        </div>
+        <p id="checkout-indisponivel">O pagamento ainda está em configuração.</p>
         <div id="checkout-disponivel" hidden>
           <p>Recebedor: <strong id="recebedor"></strong></p>
           <a class="button primary" id="mercado-pago-link" rel="noreferrer">Continuar para o Mercado Pago</a>
