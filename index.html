@@ -11,6 +11,21 @@
 <script src="./mercado-pago-config.js?v=5446612c2d" defer></script>
 <script src="./pix-config.js?v=c2de0d8c29" defer></script>
 <script src="./site.js?v=2a0e12e748" defer></script>
+<style id="campanha-galeria-estilo">
+.campanha-galeria { border-top: 1px solid var(--line); }
+.campanha-galeria h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.campanha-galeria .campanha-galeria-intro { max-width: 64ch; margin: 1rem 0 1.5rem; color: var(--muted); }
+.campanha-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.campanha-foto { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.campanha-foto img { display: block; width: 100%; height: 210px; object-fit: contain; background: var(--surface); }
+.campanha-foto figcaption { padding: 1rem; }
+.campanha-foto figcaption p { margin-bottom: .5rem; font-weight: 650; line-height: 1.45; }
+.campanha-foto small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+.campanha-foto figcaption a { display: inline-block; margin-top: .65rem; font-size: .82rem; }
+.campanha-galeria .campanha-voltar-pix { display: inline-flex; margin-top: 1.5rem; }
+@media (max-width: 900px) { .campanha-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .campanha-fotos { grid-template-columns: minmax(0, 1fr); } .campanha-foto img { height: 200px; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -143,6 +158,35 @@
           <a class="button primary" id="mercado-pago-link" rel="noreferrer">Continuar para o Mercado Pago</a>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="galeria-brazopolis" class="section campanha-galeria" aria-labelledby="galeria-brazopolis-titulo">
+    <div class="wrap">
+      <h2 id="galeria-brazopolis-titulo">Registros de Brazópolis</h2>
+      <p class="campanha-galeria-intro">Fotos da enchente e de ações de apoio publicadas pela Universal e pela Prefeitura de Campos do Jordão, com créditos e links de origem.</p>
+      <div class="campanha-fotos">
+        <figure class="campanha-foto">
+          <img src="./imagens-brazopolis/apoio-evg-01.jpg" alt="Móveis e objetos atingidos pela enchente." width="300" height="200" loading="lazy" decoding="async">
+          <figcaption><p>Móveis e objetos atingidos pela enchente.</p><small>Reprodução / Universal · Publicação de 04/12/2026</small><a href="https://www.universal.org/noticias/post/universal-mobiliza-voluntarios-para-ajudar-familias-atingidas-por-enchente-no-sul-de-minas-gerais/" target="_blank" rel="noopener noreferrer">Ver publicação de origem</a></figcaption>
+        </figure>
+        <figure class="campanha-foto">
+          <img src="./imagens-brazopolis/ajuda-humanitaria.jpg" alt="Organização de donativos pela Defesa Civil de Campos do Jordão." width="600" height="399" loading="lazy" decoding="async">
+          <figcaption><p>Organização de donativos pela Defesa Civil de Campos do Jordão.</p><small>Márcio Correia / Prefeitura de Campos do Jordão · Publicação de 27/11/2026</small><a href="https://camposdojordao.sp.gov.br/noticias/?c=2&amp;i=3134" target="_blank" rel="noopener noreferrer">Ver publicação de origem</a></figcaption>
+        </figure>
+        <figure class="campanha-foto">
+          <img src="./imagens-brazopolis/defesa-civil.jpg" alt="Limpeza de uma rua atingida pela enchente." width="600" height="399" loading="lazy" decoding="async">
+          <figcaption><p>Limpeza de uma rua atingida pela enchente.</p><small>Defesa Civil / Prefeitura de Campos do Jordão · Publicação de 03/12/2026</small><a href="https://camposdojordao.sp.gov.br/noticias/?c=2&amp;i=3140" target="_blank" rel="noopener noreferrer">Ver publicação de origem</a></figcaption>
+        </figure>
+        <figure class="campanha-foto">
+          <img src="./imagens-brazopolis/apoio-evg-02.jpg" alt="Voluntários da Universal em visita a moradores." width="300" height="226" loading="lazy" decoding="async">
+          <figcaption><p>Voluntários da Universal em visita a moradores.</p><small>Reprodução / Universal · Publicação de 04/12/2026</small><a href="https://www.universal.org/noticias/post/universal-mobiliza-voluntarios-para-ajudar-familias-atingidas-por-enchente-no-sul-de-minas-gerais/" target="_blank" rel="noopener noreferrer">Ver publicação de origem</a></figcaption>
+        </figure>
+        <figure class="campanha-foto">
+          <img src="./imagens-brazopolis/apoio-evg-03.jpg" alt="Apoio espiritual durante a ação de voluntários." width="300" height="225" loading="lazy" decoding="async">
+          <figcaption><p>Apoio espiritual durante a ação de voluntários.</p><small>Reprodução / Universal · Publicação de 04/12/2026</small><a href="https://www.universal.org/noticias/post/universal-mobiliza-voluntarios-para-ajudar-familias-atingidas-por-enchente-no-sul-de-minas-gerais/" target="_blank" rel="noopener noreferrer">Ver publicação de origem</a></figcaption>
+        </figure>
+      </div>
+      <a class="button primary campanha-voltar-pix" href="#doar">Doar pelo Pix</a>
     </div>
   </section>
 </main>
